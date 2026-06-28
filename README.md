@@ -59,10 +59,10 @@ Enterprise_Retail_DataWarehouse/
 ```
 
 Each completed schema folder contains:
-- `schema.mmd` — Mermaid ERD source code (editable)
-- `schema.svg` — Rendered SVG diagram
-- `schema.png` — Rendered PNG diagram
-- `schema.pdf` — PDF export
+- `BusinessProcess.mmd` — Mermaid ERD source code (editable)
+- `BusinessProcess.svg` — Rendered SVG diagram
+- `BusinessProcess.png` — Rendered PNG diagram
+- `BusinessProcess.pdf` — PDF export
 - `TABLES.md` — Description of every table, its grain, and key design decisions
 
 ---
