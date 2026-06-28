@@ -1,0 +1,88 @@
+erDiagram
+
+    FACT_INVENTORY_TRANSACTION {
+        INT inventory_transaction_key PK
+        INT date_key FK
+        INT product_warehouse_key FK
+        INT seller_key FK
+        INT transaction_type_key FK
+        INT quantity_change
+        DECIMAL unit_cost
+        DECIMAL total_cost
+        STRING transaction_reference
+        STRING remarks
+    }
+
+    FACT_INVENTORY_SNAPSHOT {
+        INT inventory_snapshot_key PK
+        INT date_key FK
+        INT product_warehouse_key FK
+        INT seller_key FK
+        INT opening_stock
+        INT closing_stock
+        INT available_stock
+        INT reserved_stock
+        INT damaged_stock
+        INT in_transit_stock
+    }
+
+    DIM_PRODUCT {
+        INT product_key PK
+    }
+
+    DIM_DATE {
+        INT date_key PK
+    }
+
+    DIM_WAREHOUSE {
+        INT warehouse_key PK
+    }
+
+    DIM_SELLER {
+        INT seller_key PK
+    }
+
+    DIM_INVENTORY_TRANSACTION_TYPE {
+        INT transaction_type_key PK
+        STRING transaction_type
+        STRING transaction_category
+        STRING inventory_effect
+        BOOLEAN financial_impact
+        STRING description
+    }
+
+    DIM_PRODUCT_WAREHOUSE {
+        INT product_warehouse_key PK
+        INT product_key FK
+        INT warehouse_key FK
+        STRING bin_location
+        STRING aisle
+        STRING rack
+        STRING shelf
+        STRING storage_zone
+        STRING storage_type
+        INT max_storage_capacity
+        INT default_reorder_level
+        INT preferred_pick_sequence
+        BOOLEAN is_active
+    }
+
+    %%=========================
+    %% FACT RELATIONSHIPS
+    %%=========================
+
+    DIM_DATE ||--o{ FACT_INVENTORY_TRANSACTION : "transaction_date"
+    DIM_PRODUCT_WAREHOUSE ||--o{ FACT_INVENTORY_TRANSACTION : "inventory"
+    DIM_SELLER ||--o{ FACT_INVENTORY_TRANSACTION : "seller"
+    DIM_INVENTORY_TRANSACTION_TYPE ||--o{ FACT_INVENTORY_TRANSACTION : "transaction_type"
+
+    DIM_DATE ||--o{ FACT_INVENTORY_SNAPSHOT : "snapshot_date"
+    DIM_PRODUCT_WAREHOUSE ||--o{ FACT_INVENTORY_SNAPSHOT : "inventory"
+    DIM_SELLER ||--o{ FACT_INVENTORY_SNAPSHOT : "seller"
+
+    %%=========================
+    %% PRODUCT-WAREHOUSE
+    %%=========================
+
+    DIM_PRODUCT ||--o{ DIM_PRODUCT_WAREHOUSE : "product"
+    DIM_WAREHOUSE ||--o{ DIM_PRODUCT_WAREHOUSE : "warehouse"

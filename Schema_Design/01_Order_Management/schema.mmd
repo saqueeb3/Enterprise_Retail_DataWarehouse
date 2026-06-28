@@ -1,0 +1,151 @@
+erDiagram
+
+    FACT_ORDER_HEADER {
+        INT order_id PK
+        INT customer_key FK
+        INT address_key FK
+        INT date_key FK
+        INT total_items
+        DECIMAL subtotal
+        DECIMAL total_discount
+        DECIMAL total_tax
+        DECIMAL shipping_cost
+        DECIMAL grand_total
+        VARCHAR payment_method
+        VARCHAR payment_status
+    }
+
+    FACT_ORDER_LINE {
+        INT order_line_key PK
+        INT order_id FK
+        INT product_key FK
+        INT seller_key FK
+        INT warehouse_key FK
+        INT promotion_key FK
+        INT quantity
+        DECIMAL unit_price
+        DECIMAL discount_amount
+        DECIMAL tax_amount
+        DECIMAL shipping_charge
+        DECIMAL total_amount
+    }
+
+    FACT_ORDER_STATUS_HISTORY {
+        INT status_history_key PK
+        INT order_id FK
+        INT customer_key FK
+        INT date_key FK
+        INT status_key FK
+        INT warehouse_key FK
+        TIMESTAMP event_timestamp
+        VARCHAR remarks
+    }
+
+    DIM_CUSTOMER {
+        INT customer_key PK
+        INT customer_id
+        VARCHAR customer_name
+        VARCHAR email
+        VARCHAR phone
+        VARCHAR gender
+        DATE date_of_birth
+        DATE join_date
+        VARCHAR customer_segment
+    }
+
+    DIM_PRODUCT {
+        INT product_key PK
+        INT product_id
+        VARCHAR sku
+        VARCHAR product_name
+        VARCHAR brand
+        VARCHAR category
+        VARCHAR subcategory
+        INT seller_key FK
+        DECIMAL unit_cost
+    }
+
+    DIM_DATE {
+        INT date_key PK
+        DATE full_date
+        INT day
+        INT month
+        VARCHAR month_name
+        INT quarter
+        INT year
+        INT week_number
+        VARCHAR day_of_week
+        BOOLEAN is_weekend
+        BOOLEAN is_holiday
+    }
+
+    DIM_ADDRESS {
+        INT address_key PK
+        INT customer_key FK
+        VARCHAR address_type
+        VARCHAR street
+        VARCHAR city
+        VARCHAR state
+        VARCHAR country
+        VARCHAR pincode
+    }
+
+    DIM_SELLER {
+        INT seller_key PK
+        INT seller_id
+        VARCHAR seller_name
+        DECIMAL seller_rating
+        VARCHAR seller_city
+        VARCHAR seller_state
+        DATE join_date
+    }
+
+    DIM_WAREHOUSE {
+        INT warehouse_key PK
+        INT warehouse_id
+        VARCHAR warehouse_name
+        VARCHAR city
+        VARCHAR state
+        VARCHAR country
+        VARCHAR warehouse_type
+        INT capacity
+    }
+
+    DIM_PROMOTION {
+        INT promotion_key PK
+        INT promotion_id
+        VARCHAR promotion_name
+        VARCHAR promotion_type
+        DECIMAL discount_percentage
+        DATE start_date
+        DATE end_date
+    }
+
+    DIM_ORDER_STATUS {
+        INT status_key PK
+        VARCHAR status_name
+        VARCHAR status_description
+    }
+
+    %% Header Fact Relationships
+    DIM_CUSTOMER ||--o{ FACT_ORDER_HEADER : customer
+    DIM_ADDRESS ||--o{ FACT_ORDER_HEADER : delivery_address
+    DIM_DATE ||--o{ FACT_ORDER_HEADER : order_date
+
+    %% Line Fact Relationships
+    FACT_ORDER_HEADER ||--o{ FACT_ORDER_LINE : contains
+    DIM_PRODUCT ||--o{ FACT_ORDER_LINE : product
+    DIM_SELLER ||--o{ FACT_ORDER_LINE : seller
+    DIM_WAREHOUSE ||--o{ FACT_ORDER_LINE : warehouse
+    DIM_PROMOTION ||--o{ FACT_ORDER_LINE : promotion
+
+    %% Status History Relationships
+    FACT_ORDER_HEADER ||--o{ FACT_ORDER_STATUS_HISTORY : status_history
+    DIM_CUSTOMER ||--o{ FACT_ORDER_STATUS_HISTORY : customer
+    DIM_DATE ||--o{ FACT_ORDER_STATUS_HISTORY : status_date
+    DIM_ORDER_STATUS ||--o{ FACT_ORDER_STATUS_HISTORY : status
+    DIM_WAREHOUSE ||--o{ FACT_ORDER_STATUS_HISTORY : warehouse
+
+    %% Dimension Relationships
+    DIM_CUSTOMER ||--o{ DIM_ADDRESS : has
+    DIM_SELLER ||--o{ DIM_PRODUCT : sells
