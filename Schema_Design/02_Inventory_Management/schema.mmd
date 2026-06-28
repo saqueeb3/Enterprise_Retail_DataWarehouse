@@ -9,8 +9,8 @@ erDiagram
         INT quantity_change
         DECIMAL unit_cost
         DECIMAL total_cost
-        STRING transaction_reference
-        STRING remarks
+        VARCHAR transaction_reference
+        VARCHAR remarks
     }
 
     FACT_INVENTORY_SNAPSHOT {
@@ -44,23 +44,23 @@ erDiagram
 
     DIM_INVENTORY_TRANSACTION_TYPE {
         INT transaction_type_key PK
-        STRING transaction_type
-        STRING transaction_category
-        STRING inventory_effect
+        VARCHAR transaction_type
+        VARCHAR transaction_category
+        VARCHAR inventory_effect
         BOOLEAN financial_impact
-        STRING description
+        VARCHAR description
     }
 
     DIM_PRODUCT_WAREHOUSE {
         INT product_warehouse_key PK
         INT product_key FK
         INT warehouse_key FK
-        STRING bin_location
-        STRING aisle
-        STRING rack
-        STRING shelf
-        STRING storage_zone
-        STRING storage_type
+        VARCHAR bin_location
+        VARCHAR aisle
+        VARCHAR rack
+        VARCHAR shelf
+        VARCHAR storage_zone
+        VARCHAR storage_type
         INT max_storage_capacity
         INT default_reorder_level
         INT preferred_pick_sequence

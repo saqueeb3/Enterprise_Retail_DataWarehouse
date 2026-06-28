@@ -32,13 +32,14 @@ Enterprise_Retail_DataWarehouse/
 │
 ├── README.md                        # You are here — clean project reference
 ├── dev_journal.md                   # Full development journal — decisions, struggles, reasoning
+├── SETUP.md                         # Tools, requirements, setup instructions
 │
 ├── Schema_Design/                   # All Star Schema ERDs
 │   ├── SCHEMA_INDEX.md              # Guide to all 13 schema folders
 │   ├── main_schema_GALAXY/          # Complete Galaxy Schema (all stars connected)
 │   │
-│   ├── 01_Order_Management/
-│   ├── 02_Inventory_Management/
+│   ├── 01_Order_Management/         # schema.mmd, schema.svg, schema.png, schema.pdf, TABLES.md
+│   ├── 02_Inventory_Management/     # schema.mmd, schema.svg, schema.png, schema.pdf, TABLES.md
 │   ├── 03_Procurement/
 │   ├── 04_Warehouse_Operations/
 │   ├── 05_Logistics/
@@ -57,11 +58,12 @@ Enterprise_Retail_DataWarehouse/
 └── Cloud_Config/                    # Cloud deployment configs, IaC, orchestration setup
 ```
 
-Each schema folder contains:
-- `schema.mmd` — Mermaid ERD source code
+Each completed schema folder contains:
+- `schema.mmd` — Mermaid ERD source code (editable)
 - `schema.svg` — Rendered SVG diagram
 - `schema.png` — Rendered PNG diagram
-- `TABLES.md` — Description of every table and its purpose
+- `schema.pdf` — PDF export
+- `TABLES.md` — Description of every table, its grain, and key design decisions
 
 ---
 
